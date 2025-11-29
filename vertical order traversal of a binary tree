@@ -1,0 +1,41 @@
+class Node:
+    def __init__(self, val):
+        self.data = val
+        self.left = None
+        self.right = None
+'''
+from collections import defaultdict, deque
+
+class Solution:
+    def verticalOrder(self, root):
+        if not root:
+            return []
+
+        # must be tuple inside deque
+        q = deque([(0, 0, root)])   # (vertical, level, node)
+
+        # Lambda → lambda, and tuple syntax fixed
+        d = defaultdict(lambda: defaultdict(list))
+
+        while len(q) > 0:
+            vertical, level, node = q.popleft()
+
+            if node.left:
+                q.append((vertical - 1, level + 1, node.left))
+
+            if node.right:
+                q.append((vertical + 1, level + 1, node.right))
+
+            d[vertical][level].append(node.data)
+
+        # Build answer (must be OUTSIDE while loop)
+        ans = []
+        for i in sorted(d):
+            col = []
+            for j in sorted(d[i]):
+                col.extend(sorted(d[i][j]))
+            ans.append(col)
+
+        return ans
+
+            
